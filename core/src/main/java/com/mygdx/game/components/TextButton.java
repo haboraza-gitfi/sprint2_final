@@ -43,6 +43,7 @@ public class TextButton {
         font.draw(batch, text, textX, textY);
     }
 
+
     public void dispose() {
         texture.dispose();
         font.dispose();

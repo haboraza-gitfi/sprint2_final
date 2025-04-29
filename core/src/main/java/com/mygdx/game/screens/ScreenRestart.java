@@ -1,5 +1,8 @@
 package com.mygdx.game.screens;
 
+import static com.mygdx.game.MyGdxGame.SCR_HEIGHT;
+import static com.mygdx.game.MyGdxGame.SCR_WIDTH;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.math.Vector3;
@@ -21,11 +24,11 @@ public class ScreenRestart implements Screen {
     public ScreenRestart(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
 
-        buttonRestart = new TextButton(100, 400, "Restart");
-        buttonMenu = new TextButton(1200, 400, "Menu");
+        buttonRestart = new TextButton(200, 400, "Restart");
+        buttonMenu = new TextButton(SCR_WIDTH - 470 - 200, 400, "Menu");
         background = new MovingBackground("backgrounds/restart_bg.png");
 
-        pointCounter = new PointCounter(750, 530);
+        pointCounter = new PointCounter(SCR_WIDTH / 2 - 200 , SCR_HEIGHT / 2);
     }
 
     @Override

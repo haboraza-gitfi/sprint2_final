@@ -1,5 +1,8 @@
 package com.mygdx.game.screens;
 
+import static com.mygdx.game.MyGdxGame.SCR_HEIGHT;
+import static com.mygdx.game.MyGdxGame.SCR_WIDTH;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.math.Vector3;
@@ -19,8 +22,8 @@ public class ScreenMenu implements Screen {
     public ScreenMenu(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
 
-        buttonStart = new TextButton(100, 400, "Start");
-        buttonExit = new TextButton(1600, 400, "Exit");
+        buttonStart = new TextButton(SCR_WIDTH / 2 - 235,SCR_HEIGHT / 2 + 70, "Start");
+        buttonExit = new TextButton(SCR_WIDTH / 2 - 235, SCR_HEIGHT / 2 - 240, "Exit");
 
         background = new MovingBackground("backgrounds/restart_bg.png");
     }
