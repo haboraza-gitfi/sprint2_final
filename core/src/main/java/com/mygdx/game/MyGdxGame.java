@@ -1,34 +1,43 @@
 package com.mygdx.game;
 
-import com.badlogic.gdx.ApplicationAdapter;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
+import com.mygdx.game.screens.ScreenGame;
+import com.mygdx.game.screens.ScreenMenu;
+import com.mygdx.game.screens.ScreenRestart;
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
-public class MyGdxGame extends ApplicationAdapter {
-    private SpriteBatch batch;
-    private Texture image;
+/**
+ * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms.
+ */
+public class MyGdxGame extends Game {
+
+    public static final int SCR_WIDTH = 2100;
+    public static final int SCR_HEIGHT = 1080;
+
+    public SpriteBatch batch;
+    public OrthographicCamera camera;
+    public ScreenRestart screenRestart;
+    public ScreenGame screenGame;
+    public ScreenMenu screenMenu;
+
 
     @Override
     public void create() {
         batch = new SpriteBatch();
-        image = new Texture("libgdx.png");
+        camera = new OrthographicCamera();
+        camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
+
+        screenRestart = new ScreenRestart(this);
+        screenGame = new ScreenGame(this);
+        screenMenu = new ScreenMenu(this);
+
+        setScreen(screenMenu);
     }
 
-    @Override
-    public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
-        batch.begin();
-        batch.draw(image, 140, 210);
-        batch.end();
-    }
 
     @Override
     public void dispose() {
         batch.dispose();
-        image.dispose();
     }
 }
