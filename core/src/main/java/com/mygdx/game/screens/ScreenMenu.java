@@ -79,6 +79,5 @@ public class ScreenMenu implements Screen {
         background.dispose();
         buttonExit.dispose();
         buttonStart.dispose();
-
     }
 }

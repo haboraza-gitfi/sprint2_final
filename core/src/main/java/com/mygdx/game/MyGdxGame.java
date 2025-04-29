@@ -1,8 +1,10 @@
 package com.mygdx.game;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.Logger;
 import com.mygdx.game.screens.ScreenGame;
 import com.mygdx.game.screens.ScreenMenu;
 import com.mygdx.game.screens.ScreenRestart;
@@ -12,8 +14,8 @@ import com.mygdx.game.screens.ScreenRestart;
  */
 public class MyGdxGame extends Game {
 
-    public static final int SCR_WIDTH = 2100;
-    public static final int SCR_HEIGHT = 1080;
+    public static int SCR_WIDTH;
+    public static int SCR_HEIGHT;
 
     public SpriteBatch batch;
     public OrthographicCamera camera;
@@ -26,6 +28,12 @@ public class MyGdxGame extends Game {
     public void create() {
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
+        SCR_WIDTH = Gdx.graphics.getWidth();
+        SCR_HEIGHT = Gdx.graphics.getHeight();
+        System.out.println("SCR_WIDTH: " + SCR_WIDTH);
+        System.out.println("SCR_HEIGHT: " + SCR_HEIGHT);
+
+
         camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
 
         screenRestart = new ScreenRestart(this);

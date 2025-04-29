@@ -78,6 +78,6 @@ public class Tube {
     }
 
     public boolean needAddPoint(Bird bird) {
-        return bird.getX() >= x + width && !isPointReceived;
+        return bird.getX() >= x - speed + width && !isPointReceived;
     }
 }
