@@ -15,7 +15,7 @@ import com.mygdx.game.components.PointCounter;
 public class ScreenGame implements Screen {
 
     private final MyGdxGame myGdxGame;
-    private final int tubeCount = 3;
+    private final int tubeCount =3;
     private Bird bird;
     private int birdX = 0;
     private int birdY = 500;

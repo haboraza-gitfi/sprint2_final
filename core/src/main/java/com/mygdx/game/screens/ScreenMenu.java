@@ -44,13 +44,15 @@ public class ScreenMenu implements Screen {
         buttonStart.draw(myGdxGame.batch);
         buttonExit.draw(myGdxGame.batch);
 
-        Vector3 touch = myGdxGame.camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
+        if (Gdx.input.justTouched()) {
+            Vector3 touch = myGdxGame.camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
 
-        if (buttonStart.isHit((int) touch.x, (int) touch.y)) {
-            myGdxGame.setScreen(myGdxGame.screenGame);
-        }
-        if (buttonExit.isHit((int) touch.x, (int) touch.y)) {
-            Gdx.app.exit();
+            if (buttonStart.isHit((int) touch.x, (int) touch.y)) {
+                myGdxGame.setScreen(myGdxGame.screenGame);
+            }
+            if (buttonExit.isHit((int) touch.x, (int) touch.y)) {
+                Gdx.app.exit();
+            }
         }
 
         myGdxGame.batch.end();

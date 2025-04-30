@@ -24,11 +24,11 @@ public class ScreenRestart implements Screen {
     public ScreenRestart(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
 
-        buttonRestart = new TextButton(200, 400, "Restart");
-        buttonMenu = new TextButton(SCR_WIDTH - 470 - 200, 400, "Menu");
+        buttonRestart = new TextButton(SCR_WIDTH / 2 - 235,SCR_HEIGHT / 2 + 70, "Restart");
+        buttonMenu = new TextButton(SCR_WIDTH / 2 - 235, SCR_HEIGHT / 2 - 240, "Menu");
         background = new MovingBackground("backgrounds/restart_bg.png");
 
-        pointCounter = new PointCounter(SCR_WIDTH / 2 - 200 , SCR_HEIGHT / 2);
+        pointCounter = new PointCounter(200 , SCR_HEIGHT / 2 + 85);
     }
 
     @Override
@@ -49,15 +49,19 @@ public class ScreenRestart implements Screen {
         buttonRestart.draw(myGdxGame.batch);
         buttonMenu.draw(myGdxGame.batch);
 
-        Vector3 touch = myGdxGame.camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
+        if (Gdx.input.justTouched()) {
+            Vector3 touch = myGdxGame.camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
 
-        if (buttonRestart.isHit((int) touch.x, (int) touch.y)) {
-            myGdxGame.setScreen(myGdxGame.screenGame);
+            if (buttonRestart.isHit((int) touch.x, (int) touch.y)) {
+                myGdxGame.setScreen(myGdxGame.screenGame);
+            }
+
+            if (buttonMenu.isHit((int) touch.x, (int) touch.y)) {
+                myGdxGame.setScreen(myGdxGame.screenMenu);
+            }
         }
 
-        if (buttonMenu.isHit((int) touch.x, (int) touch.y)) {
-            myGdxGame.setScreen(myGdxGame.screenMenu);
-        }
+
 
         pointCounter.draw(myGdxGame.batch, gamePoints);
 
