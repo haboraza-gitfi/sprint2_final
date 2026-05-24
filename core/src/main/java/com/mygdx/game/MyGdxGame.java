@@ -2,16 +2,13 @@ package com.mygdx.game;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.Logger;
 import com.mygdx.game.screens.ScreenGame;
 import com.mygdx.game.screens.ScreenMenu;
 import com.mygdx.game.screens.ScreenRestart;
 
-/**
- * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms.
- */
 public class MyGdxGame extends Game {
 
     public static int SCR_WIDTH;
@@ -23,6 +20,8 @@ public class MyGdxGame extends Game {
     public ScreenGame screenGame;
     public ScreenMenu screenMenu;
 
+    private Preferences prefs;
+    private static final String BEST_SCORE_KEY = "bestScore";
 
     @Override
     public void create() {
@@ -30,11 +29,9 @@ public class MyGdxGame extends Game {
         camera = new OrthographicCamera();
         SCR_WIDTH = Gdx.graphics.getWidth();
         SCR_HEIGHT = Gdx.graphics.getHeight();
-        System.out.println("SCR_WIDTH: " + SCR_WIDTH);
-        System.out.println("SCR_HEIGHT: " + SCR_HEIGHT);
-
-
         camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
+
+        prefs = Gdx.app.getPreferences("mygame_settings");
 
         screenRestart = new ScreenRestart(this);
         screenGame = new ScreenGame(this);
@@ -43,6 +40,17 @@ public class MyGdxGame extends Game {
         setScreen(screenMenu);
     }
 
+    public int getBestScore() {
+        return prefs.getInteger(BEST_SCORE_KEY, 0);
+    }
+
+    public void updateBestScore(int currentScore) {
+        int best = getBestScore();
+        if (currentScore > best) {
+            prefs.putInteger(BEST_SCORE_KEY, currentScore);
+            prefs.flush();
+        }
+    }
 
     @Override
     public void dispose() {
